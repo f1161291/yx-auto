@@ -15,9 +15,6 @@ let scu = 'https://url.v1.mk/sub';  // 订阅转换地址
 // 默认优选域名列表
 const directDomains = [
     { name: "cloudflare.182682.xyz", domain: "cloudflare.182682.xyz" },
-    { domain: "freeyx.cloudflare88.eu.org" },
-    { domain: "dsxys.com" },
-    { domain: "bestcf.top" },
     { domain: "mfa.gov.ua" },
     { domain: "cf.0sm.com" },
     { domain: "saas.sin.fan" },
