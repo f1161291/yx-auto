@@ -15,6 +15,8 @@ let scu = 'https://url.v1.mk/sub';  // 订阅转换地址
 // 默认优选域名列表
 const directDomains = [
     { name: "cloudflare.182682.xyz", domain: "cloudflare.182682.xyz" },
+    { domain: "freeyx.cloudflare88.eu.org" },
+    { domain: "bestcf.top" },
     { domain: "mfa.gov.ua" },
     { domain: "cf.0sm.com" },
     { domain: "saas.sin.fan" },
@@ -23,14 +25,15 @@ const directDomains = [
     { domain: "ss.408508.xyz" },
     { domain: "cf.130519.xyz" },
     { domain: "cf.090227.xyz" },
-    { domain: "cdn.547320.xyz" },
-    { domain: "ips.993888.xyz" },    
-    { domain: "ns.dnsspeed.top" },     
+    { domain: "cdn.547320.xyz" },		
     { domain: "cdn.2020111.xyz" },
     { domain: "cdns.doon.eu.org" },
     { domain: "cfip.1323123.xyz" },
-    { domain: "bestcf.030101.xyz" },
+    { domain: "xn--b6gac.eu.org" },
     { domain: "cloudflare.seeck.cn" },
+    { domain: "cmcc.cloudflare.seeck.cn" },
+    { domain: "cucc.cloudflare.seeck.cn" },
+    { domain: "ctcc.cloudflare.seeck.cn" },
     { domain: "cloudflare-ip.mofashi.ltd" }
 ];
 
@@ -1234,6 +1237,7 @@ function generateHomePage(scuValue) {
                     <label class="checkbox-label"><input type="checkbox" class="region-checkbox" value="https://bestcf.pages.dev/random-region/KR/100.txt"><span>韩国 KR</span></label>
                     <label class="checkbox-label"><input type="checkbox" class="region-checkbox" value="https://raw.githubusercontent.com/f1161291/yx-auto/refs/heads/main/CMNI2"><span>移动 CMNI2</span></label>
                     <label class="checkbox-label"><input type="checkbox" class="region-checkbox" value="https://raw.githubusercontent.com/lizhiwei0608/router/refs/heads/main/all.txt"><span>广电</span></label>
+                    <label class="checkbox-label"><input type="checkbox" class="region-checkbox" value="https://776771.xyz/hk-tw-jp-kr-sg-us=10"><span>多地区</span></label>
                 </div>
                 <div style="margin-top: 8px;">
                     <button type="button" class="client-btn" style="font-size: 13px; padding: 6px 10px;" onclick="document.querySelectorAll('.region-checkbox').forEach(c=&gt;c.checked=true);enableGitHubSwitch()">全选</button>
