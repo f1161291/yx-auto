@@ -20,6 +20,7 @@ const directDomains = [
     { domain: "saas.sin.fan" },
     { domain: "store.ubi.com" },
     { domain: "ss.204617.xyz" },
+    { domain: "sz.204617.xyz" },    
     { domain: "ss.408508.xyz" },
     { domain: "cf.130519.xyz" },
     { domain: "cf.090227.xyz" },
