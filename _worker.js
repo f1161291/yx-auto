@@ -29,9 +29,6 @@ const directDomains = [
     { domain: "cdns.doon.eu.org" },
     { domain: "cfip.1323123.xyz" },
     { domain: "cloudflare.seeck.cn" },
-    { domain: "cucc.cloudflare.seeck.cn" },    
-    { domain: "ctcc.cloudflare.seeck.cn" },
-    { domain: "cmcc.cloudflare.seeck.cn" },    
     { domain: "cloudflare-ip.mofashi.ltd" }
 ];
 
@@ -1235,7 +1232,6 @@ function generateHomePage(scuValue) {
                     <label class="checkbox-label"><input type="checkbox" class="region-checkbox" value="https://bestcf.pages.dev/random-region/KR/100.txt"><span>韩国 KR</span></label>
                     <label class="checkbox-label"><input type="checkbox" class="region-checkbox" value="https://raw.githubusercontent.com/f1161291/yx-auto/refs/heads/main/CMNI2"><span>移动 CMNI2</span></label>
                     <label class="checkbox-label"><input type="checkbox" class="region-checkbox" value="https://raw.githubusercontent.com/lizhiwei0608/router/refs/heads/main/all.txt"><span>广电</span></label>
-                    <label class="checkbox-label"><input type="checkbox" class="region-checkbox" value="https://776771.xyz/hk-tw-jp-kr-sg-us=10"><span>多地区</span></label>
                 </div>
                 <div style="margin-top: 8px;">
                     <button type="button" class="client-btn" style="font-size: 13px; padding: 6px 10px;" onclick="document.querySelectorAll('.region-checkbox').forEach(c=&gt;c.checked=true);enableGitHubSwitch()">全选</button>
