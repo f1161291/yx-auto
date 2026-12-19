@@ -19,12 +19,12 @@ const directDomains = [
     { domain: "cf.0sm.com" },
     { domain: "saas.sin.fan" },
     { domain: "store.ubi.com" },
-    { domain: "sz.204617.xyz" },     
-    { domain: "ss.204617.xyz" },   
+    { domain: "sz.204617.xyz" },
+    { domain: "ss.204617.xyz" },
     { domain: "ss.408508.xyz" },
     { domain: "cf.130519.xyz" },
     { domain: "cf.090227.xyz" },
-    { domain: "cdn.547320.xyz" },		
+    { domain: "cdn.547320.xyz" },
     { domain: "cdn.2020111.xyz" },
     { domain: "cdns.doon.eu.org" },
     { domain: "cfip.1323123.xyz" },
@@ -45,31 +45,32 @@ const builtinPreferredRegions = [
 // 默认订阅（未显式指定 piu 时）使用以上全部地区源拼接
 const defaultIPURL = builtinPreferredRegions.map(r => r.url).join('\n');
 
-// GitHub 加速站：与官方 raw 并发竞速，取最先成功返回的；约有 5 分钟缓存
-const MIRROR_PREFIX = 'https://js.xiray.de5.net/';
-
+// 三个优选库均只走官方 raw 地址，不使用任何 GitHub 加速站，确保拿到的是仓库最新文件。
 // CMNI2 优选库：不写死内容，运行时从线上拉取，仓库文件更新后自动生效
 const CMNI2_URL = 'https://raw.githubusercontent.com/f1161291/yx-auto/refs/heads/main/CMNI2';
 const CMNI2_SHORT_URL = 'https://raw.githubusercontent.com/f1161291/yx-auto/main/CMNI2';
-const CMNI2_MIRROR = MIRROR_PREFIX + CMNI2_URL;
 const CMNI2_SOURCES = [
-    CMNI2_MIRROR,
     CMNI2_URL,
 ];
 
-// 广电优选库：同样走加速站 + 官方 raw 竞速
+// 广电优选库
 const GD_URL = 'https://raw.githubusercontent.com/lizhiwei0608/router/refs/heads/main/all.txt';
 const GD_SHORT_URL = 'https://raw.githubusercontent.com/lizhiwei0608/router/main/all.txt';
-const GD_MIRROR = MIRROR_PREFIX + GD_URL;
 const GD_SOURCES = [
-    GD_MIRROR,
     GD_URL,
 ];
 
-// 兼容历史加速站写法：剥掉可能残留的加速站前缀与 refs/heads，让同一个文件的各种写法共用一份缓存
+// TOP50 优选库
+const TOP50_URL = 'https://raw.githubusercontent.com/LancelotRar/best-cf-ips/main/best-cf-ip-scanned-top50.txt';
+const TOP50_SHORT_URL = 'https://raw.githubusercontent.com/LancelotRar/best-cf-ips/master/best-cf-ip-scanned-top50.txt';
+const TOP50_SOURCES = [
+    TOP50_URL,
+];
+
+// 兼容历史链接写法：剥掉 refs/heads 让同一个文件的各种写法共用一份缓存
 function 规范化优选源URL(url) {
     const raw = String(url || '').trim();
-    const stripped = raw.replace(/^https:\/\/js\.xiray\.de5\.net\//i, '').replace(/\/refs\/heads\//i, '/');
+    const stripped = raw.replace(/\/refs\/heads\//i, '/');
     try {
         const u = new URL(stripped);
         u.search = '';
@@ -81,11 +82,14 @@ function 规范化优选源URL(url) {
 }
 
 const 优选源镜像表 = new Map();
-for (const 别名 of [CMNI2_URL, CMNI2_SHORT_URL, CMNI2_MIRROR]) {
+for (const 别名 of [CMNI2_URL, CMNI2_SHORT_URL]) {
     优选源镜像表.set(规范化优选源URL(别名), CMNI2_SOURCES);
 }
-for (const 别名 of [GD_URL, GD_SHORT_URL, GD_MIRROR]) {
+for (const 别名 of [GD_URL, GD_SHORT_URL]) {
     优选源镜像表.set(规范化优选源URL(别名), GD_SOURCES);
+}
+for (const 别名 of [TOP50_URL, TOP50_SHORT_URL]) {
+    优选源镜像表.set(规范化优选源URL(别名), TOP50_SOURCES);
 }
 
 // isolate 级缓存：只保存「最近一次成功拉取到的线上内容」，全部源失败时兜底。
@@ -181,7 +185,8 @@ async function 请求优选API(urls, 默认端口 = '443', 超时时间 = 8000, 
     await Promise.allSettled(urls.map(async (url) => {
         try {
             const text = await 抓取优选源文本(url, 超时时间, 允许兜底);
-            const lines = text.trim().split('\n').map(l => l.trim()).filter(l => l);
+            // 过滤 # 注释行（TOP50 源首行为 "# 50 best cf ips scanned at ..."，若不排除会生成空 host 的无效节点）
+            const lines = text.trim().split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
             const isCSV = lines.length > 1 && lines[0].includes(',');
             const IPV6_PATTERN = /^[^\[\]]*:[^\[\]]*:[^\[\]]/;
             if (!isCSV) {
@@ -1232,12 +1237,13 @@ function generateHomePage(scuValue) {
                     <label class="checkbox-label"><input type="checkbox" class="region-checkbox" value="https://bestcf.pages.dev/random-region/KR/100.txt"><span>韩国 KR</span></label>
                     <label class="checkbox-label"><input type="checkbox" class="region-checkbox" value="https://raw.githubusercontent.com/f1161291/yx-auto/refs/heads/main/CMNI2"><span>移动 CMNI2</span></label>
                     <label class="checkbox-label"><input type="checkbox" class="region-checkbox" value="https://raw.githubusercontent.com/lizhiwei0608/router/refs/heads/main/all.txt"><span>广电</span></label>
+                    <label class="checkbox-label"><input type="checkbox" class="region-checkbox" value="https://raw.githubusercontent.com/LancelotRar/best-cf-ips/main/best-cf-ip-scanned-top50.txt"><span>TOP50</span></label>
                 </div>
                 <div style="margin-top: 8px;">
                     <button type="button" class="client-btn" style="font-size: 13px; padding: 6px 10px;" onclick="document.querySelectorAll('.region-checkbox').forEach(c=&gt;c.checked=true);enableGitHubSwitch()">全选</button>
                     <button type="button" class="client-btn" style="font-size: 13px; padding: 6px 10px;" onclick="document.querySelectorAll('.region-checkbox').forEach(c=&gt;c.checked=false)">全不选</button>
                 </div>
-                <small style="display: block; margin-top: 6px; color: #86868b; font-size: 13px;">勾选需要使用的地区，生成订阅时会并行抓取这些优选列表；「移动 CMNI2」与「广电」都会同时尝试加速站与官方地址，取最快返回的；加速站约 5 分钟缓存，文件更新后可能有延迟</small>
+                <small style="display: block; margin-top: 6px; color: #86868b; font-size: 13px;">勾选需要使用的地区，生成订阅时会并行抓取这些优选列表；「移动 CMNI2」「广电」「TOP50」均实时从仓库官方地址拉取，文件更新后即时生效</small>
             </div>
 
             <div class="form-group" style="margin-top: 12px;">
@@ -1572,7 +1578,7 @@ export default {
                     success: results.length > 0, 
                     results: results,
                     total: results.length,
-                    message: results.length > 0 ? `成功获取 ${results.length} 个优选IP` : '未获取到优选IP，请查看 Worker 日志中的「优选源抓取失败 / 全部源失败」记录（CMNI2 与广电均会同时尝试加速站与官方 raw）'
+                    message: results.length > 0 ? `成功获取 ${results.length} 个优选IP` : '未获取到优选IP，请查看 Worker 日志中的「优选源抓取失败 / 全部源失败」记录（CMNI2、广电、TOP50 均走官方 raw 地址）'
                 }, null, 2), {
                     headers: { 
                         'Content-Type': 'application/json; charset=utf-8',
